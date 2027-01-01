@@ -187,3 +187,11 @@
 @keyframes glow-ring{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) scale(3)}}
 @keyframes glow-heart{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--rx)),calc(-50% + var(--ry))) rotate(25deg) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.reveal-glow{display:none}}
+
+/* A quiet opening before the story begins. */
+.welcome-page{min-height:100svh;display:grid;place-items:center;padding:32px 24px;background:#f7dce7;text-align:center}
+.welcome-content{width:min(100%,620px)}
+.welcome-content h1{font:700 clamp(38px,9vw,70px)/1.16 'Playfair Display',Georgia,serif;letter-spacing:-.045em;color:#493044;margin:0}
+.welcome-content h1 em{color:#a83f68;font-style:italic}
+.welcome-button{margin-top:36px;min-height:56px;padding:15px 28px;border:0;border-radius:999px;background:#a83f68;color:#fff;font:700 16px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 10px 25px #a83f6833;transition:transform .2s,box-shadow .2s}
+.welcome-button span{font-size:21px;margin-left:12px}.welcome-button:hover{transform:translateY(-3px);box-shadow:0 14px 28px #a83f6840}.welcome-button:focus-visible{outline:3px solid #493044;outline-offset:5px}
