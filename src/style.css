@@ -111,3 +111,4 @@
  .bottomline{padding-top:0}.story-button,.story-button.secondary{min-height:48px}
 }
 @media(max-width:360px){.topline{padding-inline:15px}.brand{font-size:12px}.topline-note{font-size:10px}.story-wrap{padding-inline:13px}.copy-side h1,.screen-4 .birthday{font-size:clamp(28px,8.5vw,32px)}}
+.memory-card:nth-child(2) img,.memory-card:nth-child(3) img{object-fit:cover}
