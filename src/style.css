@@ -229,3 +229,11 @@
 @keyframes reaction-pop{0%{opacity:0;transform:translateY(12px) scale(.5)}15%,65%{opacity:1;transform:translateY(0) scale(1)}100%{opacity:0;transform:translateY(-20px) scale(1.1)}}
 @keyframes reaction-heart{0%{opacity:0;transform:translateY(0) scale(.3)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px) rotate(30deg) scale(1.3)}}
 @media(prefers-reduced-motion:reduce){.animated-panda,.magic-details span{animation:none}.tap-reaction{animation:reaction-pop 2s ease-out both}.tap-reaction i{animation:none}}
+
+/* The background is stationary; only the transparent panda sprite changes pose. */
+.panda-sprite{position:absolute;z-index:1;left:27%;top:12%;width:46%;height:23%;background-image:url('/panda-poses.png');background-repeat:no-repeat;background-size:400% 100%;background-position:0% 50%;animation:panda-hello 5s steps(1,end) infinite;pointer-events:none;filter:drop-shadow(0 5px 5px #702f4a25)}
+.panda-pose-shy{animation-name:panda-blink}.panda-pose-curious,.panda-pose-sad{animation-name:panda-think}.panda-pose-party{left:33%;top:3.4%;width:34%;height:17%;animation-name:panda-hello}
+@keyframes panda-hello{0%,37%,47%,100%{background-position:0% 50%}38%,46%{background-position:33.333% 50%}60%,78%{background-position:66.666% 50%}}
+@keyframes panda-blink{0%,43%,51%,100%{background-position:0% 50%}44%,50%{background-position:33.333% 50%}68%,83%{background-position:100% 50%}}
+@keyframes panda-think{0%,39%,100%{background-position:100% 50%}40%,47%{background-position:33.333% 50%}48%,75%{background-position:0% 50%}76%,88%{background-position:66.666% 50%}}
+@media(prefers-reduced-motion:reduce){.panda-sprite{animation:none}}
