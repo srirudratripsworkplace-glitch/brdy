@@ -135,6 +135,52 @@
 .screen-4 .birthday{animation:none;text-shadow:none}
 
 /* The final page follows the supplied birthday artwork. */
+.screen-0 .decorations{
+  z-index:1;
+  pointer-events:none;
+}
+.screen-0 .decorations span{
+  left:var(--x);
+  top:-8%;
+  width:auto;
+  height:auto;
+  color:#d99aaf;
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:clamp(16px,2vw,24px);
+  line-height:1;
+  opacity:.82;
+  filter:drop-shadow(0 3px 5px #ad71802b);
+  animation:screen-one-love var(--duration) linear var(--delay) infinite;
+}
+.screen-0 .decorations span:nth-child(4n + 1){
+  color:#c98bd4;
+  text-shadow:0 0 10px #fff;
+}
+.screen-0 .decorations span:nth-child(4n + 2){
+  color:#f0a4bc;
+}
+.screen-0 .decorations span:nth-child(4n + 3){
+  color:#b49edb;
+  text-shadow:0 0 8px #fff;
+}
+@keyframes screen-one-love{
+  0%{
+    transform:translate3d(0,-10vh,0) rotate(-18deg) scale(.75);
+    opacity:0;
+  }
+  12%{opacity:.82}
+  55%{
+    transform:translate3d(38px,48vh,0) rotate(14deg) scale(1);
+  }
+  100%{
+    transform:translate3d(-24px,112vh,0) rotate(330deg) scale(.85);
+    opacity:.15;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .screen-0 .decorations span{animation:none;top:calc(var(--i) * 4.5%);opacity:.45}
+}
+
 .final-page{min-height:100svh;background:#f9d9e6;display:flex;justify-content:center;overflow-x:clip}
 .final-artwork{width:min(100%,900px);position:relative;align-self:flex-start;overflow:hidden;line-height:0}
 .final-reference{display:block;width:100%;height:auto}
@@ -188,10 +234,91 @@
 @keyframes glow-heart{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}25%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--rx)),calc(-50% + var(--ry))) rotate(25deg) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.reveal-glow{display:none}}
 
-/* A quiet opening before the story begins. */
-.welcome-page{min-height:100svh;display:grid;place-items:center;padding:32px 24px;background:#f7dce7;text-align:center}
-.welcome-content{width:min(100%,620px)}
-.welcome-content h1{font:700 clamp(38px,9vw,70px)/1.16 'Playfair Display',Georgia,serif;letter-spacing:-.045em;color:#493044;margin:0}
-.welcome-content h1 em{color:#a83f68;font-style:italic}
-.welcome-button{margin-top:36px;min-height:56px;padding:15px 28px;border:0;border-radius:999px;background:#a83f68;color:#fff;font:700 16px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 10px 25px #a83f6833;transition:transform .2s,box-shadow .2s}
-.welcome-button span{font-size:21px;margin-left:12px}.welcome-button:hover{transform:translateY(-3px);box-shadow:0 14px 28px #a83f6840}.welcome-button:focus-visible{outline:3px solid #493044;outline-offset:5px}
+/* A polished, softly romantic opening for the story. */
+.welcome-page{
+  position:relative;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:32px 24px;
+  overflow:hidden;
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 38%,#fffaf6 0 12%,transparent 38%),
+    radial-gradient(circle at 12% 18%,#cfc4ef 0,transparent 29%),
+    radial-gradient(circle at 88% 82%,#efbdcf 0,transparent 31%),
+    linear-gradient(145deg,#f7edf7,#fde8ef 58%,#f2eefb);
+}
+.welcome-page:before{
+  content:'';
+  position:absolute;
+  inset:18px;
+  border:1px solid #b99bab66;
+  border-radius:28px;
+  pointer-events:none;
+}
+.welcome-aura{position:absolute;inset:0;z-index:0;pointer-events:none}
+.welcome-aura span{position:absolute;border:1px solid #b28a9c38;border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%)}
+.welcome-aura span:nth-child(1){width:min(72vw,760px);aspect-ratio:1}
+.welcome-aura span:nth-child(2){width:min(58vw,610px);aspect-ratio:1;border-style:dashed;animation:welcome-orbit 32s linear infinite}
+.welcome-aura span:nth-child(3){width:min(42vw,440px);aspect-ratio:1;box-shadow:0 0 80px #fff8, inset 0 0 60px #fff5}
+@keyframes welcome-orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.welcome-content{position:relative;z-index:3;width:min(100%,620px)}
+.welcome-card{
+  position:relative;
+  padding:62px 52px 48px;
+  border:1px solid #ffffffc9;
+  border-radius:36px;
+  background:#fffaf8b8;
+  box-shadow:0 24px 70px #75465e1f, inset 0 1px 0 #fff;
+  backdrop-filter:blur(14px);
+}
+.welcome-seal{
+  position:absolute;
+  z-index:4;
+  left:50%;
+  top:-42px;
+  width:84px;
+  height:84px;
+  display:grid;
+  place-items:center;
+  transform:translateX(-50%) rotate(-5deg);
+  border:8px solid #f8eff3;
+  border-radius:50%;
+  background:linear-gradient(145deg,#e89cb7,#b86a94);
+  color:#fff;
+  box-shadow:0 12px 28px #9d5a7840;
+  animation:welcome-seal 3s ease-in-out infinite;
+}
+.welcome-seal span{font-size:40px;line-height:1;text-shadow:0 2px 8px #7a3c5790}
+@keyframes welcome-seal{0%,100%{transform:translateX(-50%) rotate(-5deg) scale(1)}50%{transform:translateX(-50%) rotate(5deg) scale(1.06)}}
+.welcome-kicker{margin:0 0 18px;font:800 11px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9d6680}
+.welcome-kicker span{padding:0 8px;color:#ca89a1}
+.welcome-content h1{font:700 clamp(38px,8vw,66px)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.045em;color:#493044;margin:0;animation:welcome-jump 1.8s ease-in-out infinite}
+.welcome-content h1 em{display:inline-block;color:#a83f68;font-style:italic}
+.welcome-subtitle{margin:20px 0 28px;color:#806976;font:600 15px 'DM Sans',sans-serif}
+.welcome-decorations{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.welcome-decorations span{position:absolute;left:var(--x);top:-8%;color:#c75e8a;font-family:Georgia,'Times New Roman',serif;font-size:clamp(14px,2.2vw,24px);line-height:1;opacity:.7;text-shadow:0 0 10px #fff;animation:welcome-love var(--duration) linear var(--delay) infinite}
+.welcome-decorations span:nth-child(4n + 1){color:#b58bd1}
+.welcome-decorations span:nth-child(4n + 2){color:#ef93b1}
+.welcome-decorations span:nth-child(4n + 3){color:#cf75a5}
+@keyframes welcome-love{0%{transform:translate3d(0,-10vh,0) rotate(-18deg) scale(.75);opacity:0}12%{opacity:.75}55%{transform:translate3d(38px,48vh,0) rotate(14deg) scale(1)}100%{transform:translate3d(-24px,112vh,0) rotate(330deg) scale(.85);opacity:.12}}
+.welcome-button{min-width:190px;min-height:58px;margin:0;padding:15px 24px;border:0;border-radius:999px;background:linear-gradient(135deg,#b85e88,#96506f);color:#fff;font:800 16px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 12px 28px #99516f40, inset 0 1px 0 #ffffff55;transition:transform .2s,box-shadow .2s;animation:welcome-blink 2s ease-in-out infinite}
+.welcome-button span{display:inline-block;font-size:21px;margin-left:12px;transition:transform .2s}.welcome-button:hover{transform:translateY(-3px);box-shadow:0 16px 32px #99516f55}.welcome-button:hover span{transform:translateX(5px)}.welcome-button:focus-visible{outline:3px solid #493044;outline-offset:5px}
+.welcome-footer{margin:18px 0 0;color:#967887;font:700 10px 'DM Sans',sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.welcome-footer span{color:#b75c82;font-size:13px;padding-left:5px}
+@keyframes welcome-jump{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-10px) scale(1.012)}55%{transform:translateY(3px) scale(.996)}70%{transform:translateY(-4px) scale(1.006)}}
+@keyframes welcome-blink{0%,100%{filter:brightness(1);box-shadow:0 12px 28px #99516f40}50%{filter:brightness(1.16);box-shadow:0 0 24px #f5a7c1,0 12px 28px #99516f55}}
+@media(max-width:700px){
+  .welcome-page{padding:46px 18px 28px}
+  .welcome-page:before{inset:10px;border-radius:20px}
+  .welcome-card{padding:52px 18px 34px;border-radius:28px}
+  .welcome-seal{width:72px;height:72px;top:-36px;border-width:7px}
+  .welcome-seal span{font-size:34px}
+  .welcome-kicker{font-size:9px;margin-bottom:14px}
+  .welcome-content h1{font-size:clamp(34px,10.5vw,48px)}
+  .welcome-subtitle{margin:16px 0 22px;font-size:13px}
+  .welcome-button{min-width:180px;min-height:54px}
+  .welcome-aura span:nth-child(1){width:92vw}.welcome-aura span:nth-child(2){width:78vw}.welcome-aura span:nth-child(3){width:58vw}
+}
+@media(prefers-reduced-motion:reduce){.welcome-decorations span,.welcome-aura span:nth-child(2),.welcome-seal,.welcome-content h1,.welcome-button{animation:none}.welcome-decorations span{top:calc(var(--i) * 2.05%);opacity:.45}}
