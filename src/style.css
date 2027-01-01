@@ -112,3 +112,24 @@
 }
 @media(max-width:360px){.topline{padding-inline:15px}.brand{font-size:12px}.topline-note{font-size:10px}.story-wrap{padding-inline:13px}.copy-side h1,.screen-4 .birthday{font-size:clamp(28px,8.5vw,32px)}}
 .memory-card:nth-child(2) img,.memory-card:nth-child(3) img{object-fit:cover}
+
+/* Phone layouts and final birthday card */
+.final-caption{display:none}
+.screen-4 .photo-frame{float:none;display:flex;width:110px;height:130px;margin:16px auto 10px;transform:rotate(3deg)}
+.screen-4 .copy-side:after{display:none}
+@media(max-width:700px){
+ .app{min-height:100svh}.topline-note{display:none}
+ .story-wrap{flex:1;display:grid;place-items:center;padding:8px 18px max(24px,env(safe-area-inset-bottom))}
+ .story{align-content:center}.art-side{height:clamp(205px,33svh,270px)}
+ .screen-1 .copy-side,.screen-4 .copy-side{width:100%;max-width:450px}
+ .screen-1 .copy-side{padding:19px 17px}.response-text{font-size:16px;line-height:1.4}
+ .screen-2 .story{padding:12px 15px 22px}.screen-2 .art-side{height:clamp(205px,31svh,250px)}
+ .screen-2 .copy-side{margin-top:8px}.screen-2 .lead{margin-bottom:10px}
+ .screen-4 .art-side{height:260px}.screen-4 .party-cake{bottom:4px}.screen-4 .mini-panda{bottom:12px}
+ .screen-4 .copy-side{margin-top:16px}.screen-4 .birthday{font-size:clamp(29px,8vw,42px)}
+ .screen-4 .birthday-sub{font-size:16px;margin-top:10px}.screen-4 .description{clear:both}
+ .screen-4 .photo-frame{width:95px;height:115px;margin:12px auto}
+}
+@media(max-width:360px){.story-wrap{padding-inline:13px}.screen-2 .story{padding-inline:10px}.screen-1 .copy-side{padding-inline:12px}}
+.chapter,.bottomline{display:none!important}
+.screen-4 .birthday{animation:none;text-shadow:none}
